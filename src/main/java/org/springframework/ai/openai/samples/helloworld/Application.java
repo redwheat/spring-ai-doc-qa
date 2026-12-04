@@ -33,8 +33,22 @@ public class Application {
             return chat.prompt(question.text()).call().content();
         }
 
+        // 结构化输出：让它直接返回对象，不是一段话
+        @PostMapping("/check")
+        public FeeCheck check(@RequestBody Question question) {
+            return chat.prompt(question.text()).call().entity(FeeCheck.class);
+        }
+
         // 请求体是个 JSON 对象，text 字段收中文问题
         public record Question(String text) {}
+
+        // 让模型填的字段：能不能报 / 能报多少 / 理由 / 依据哪条
+        public record FeeCheck(
+                boolean reimbursable,
+                int maxAmount,
+                String reason,
+                String clause
+        ) {}
     }
 
     // 启动时读文档，整段塞进 system prompt，造好带文档的 ChatClient
