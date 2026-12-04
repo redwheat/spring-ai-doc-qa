@@ -1,0 +1,10 @@
+spring:
+  ai:
+    openai:
+      # 填你自己的 key。火山方舟 Coding Plan 的专属 key，不是方舟平台普通 key
+      api-key: ${ARK_API_KEY}
+      # Coding Plan 的 OpenAI 兼容端点；注意不是 /api/v3，否则不扣套餐额度、额外计费
+      base-url: https://ark.cn-beijing.volces.com/api/coding/v3
+      chat:
+        # Spring AI 2.0 的属性名是 chat.model（1.x 才是 chat.options.model）
+        model: ark-code-latest

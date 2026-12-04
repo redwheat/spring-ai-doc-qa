@@ -1,0 +1,9 @@
+target/
+*.class
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# 本地真实配置含 API key，不提交
+src/main/resources/application.yaml
